@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ 生日快乐 ✨</title>
+    <!-- 柔和风格，手写字体感觉 -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #f9e7e0 0%, #f8d5c2 100%);
+            font-family: 'Segoe UI', 'Brush Script MT', 'Comic Sans MS', cursive, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            overflow: hidden;  /* 避免滚动破坏氛围，但保留飘落元素 */
+            position: relative;
+        }
+
+        /* 背景飘浮的小星星 / 彩点 */
+        .confetti {
+            position: absolute;
+            top: -10%;
+            left: -10%;
+            width: 120%;
+            height: 120%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .confetti span {
+            position: absolute;
+            display: block;
+            width: 12px;
+            height: 12px;
+            background: #ffc857;
+            opacity: 0.6;
+            border-radius: 40% 60% 30% 70% / 60% 30% 70% 40%;
+            animation: floatDown 12s linear infinite;
+        }
+
+        /* 不同位置、颜色、延迟 */
+        .confetti span:nth-child(1) { left: 5%; background: #f7b2b2; animation-duration: 10s; animation-delay: 0s; width: 18px; height: 18px; }
+        .confetti span:nth-child(2) { left: 18%; background: #ffd966; animation-duration: 14s; animation-delay: 2s; width: 10px; height: 10px; }
+        .confetti span:nth-child(3) { left: 32%; background: #b6d7a8; animation-duration: 11s; animation-delay: 1s; width: 16px; height: 16px; }
+        .confetti span:nth-child(4) { left: 46%; background: #f4b6c2; animation-duration: 13s; animation-delay: 4s; width: 22px; height: 22px; }
+        .confetti span:nth-child(5) { left: 60%; background: #ffb347; animation-duration: 9s; animation-delay: 0.5s; width: 14px; height: 14px; }
+        .confetti span:nth-child(6) { left: 73%; background: #a3c4f3; animation-duration: 15s; animation-delay: 3s; width: 20px; height: 20px; }
+        .confetti span:nth-child(7) { left: 88%; background: #f9c9b6; animation-duration: 12s; animation-delay: 1.8s; width: 12px; height: 12px; }
+        .confetti span:nth-child(8) { left: 96%; background: #d5b8ff; animation-duration: 10s; animation-delay: 5s; width: 26px; height: 26px; }
+        .confetti span:nth-child(9) { left: 12%; background: #b0e0e6; animation-duration: 16s; animation-delay: 6s; width: 15px; height: 15px; }
+        .confetti span:nth-child(10) { left: 55%; background: #fdd0f2; animation-duration: 11s; animation-delay: 2.7s; width: 17px; height: 17px; }
+        .confetti span:nth-child(11) { left: 79%; background: #b5e3b5; animation-duration: 13s; animation-delay: 4.5s; width: 11px; height: 11px; }
+        .confetti span:nth-child(12) { left: 40%; background: #ffcc99; animation-duration: 14s; animation-delay: 0.9s; width: 24px; height: 24px; }
+
+        @keyframes floatDown {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.7; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0.2; }
+        }
+
+        /* 主贺卡 */
+        .birthday-card {
+            position: relative;
+            z-index: 10;
+            max-width: 700px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border-radius: 60px 20px 60px 20px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15), 0 0 0 2px #fff9f0, 0 0 0 6px #ffd9c2;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            animation: cardGlow 3s infinite alternate;
+        }
+
+        @keyframes cardGlow {
+            0% { box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1), 0 0 0 2px #fff9f0, 0 0 0 6px #ffd9c2; }
+            100% { box-shadow: 0 25px 60px rgba(255, 190, 120, 0.5), 0 0 0 2px #fff9f0, 0 0 0 8px #ffb882; }
+        }
+
+        /* 生日快乐主标题 */
+        .birthday-title {
+            font-size: clamp(2.5rem, 12vw, 5rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, #cc5500, #d96c1a, #b84a1a);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 4px 4px 10px rgba(255, 140, 0, 0.2);
+            letter-spacing: 2px;
+            margin-bottom: 0.25rem;
+            font-family: 'Brush Script MT', 'Comic Sans MS', cursive;
+            transform: rotate(-2deg);
+            line-height: 1.2;
+        }
+
+        /* 装饰线 */
+        .decor-line {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin: 10px 0 16px;
+        }
+
+        .decor-line .line {
+            height: 3px;
+            width: 80px;
+            background: linear-gradient(90deg, transparent, #d96c1a, #ff9f4b, #d96c1a, transparent);
+            border-radius: 10px;
+        }
+
+        .decor-line .cake-emoji {
+            font-size: 2rem;
+            filter: drop-shadow(0 6px 6px rgba(255, 160, 80, 0.4));
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        /* 祝福文字 */
+        .wish-message {
+            font-size: clamp(1.2rem, 5vw, 1.9rem);
+            color: #5e3a2c;
+            margin: 1.6rem 0 2rem;
+            line-height: 1.7;
+            font-weight: 500;
+            background: rgba(255, 245, 235, 0.7);
+            padding: 1.2rem 1rem;
+            border-radius: 50px 10px 50px 10px;
+            border-left: 6px solid #ffaa5e;
+            border-right: 6px solid #ffaa5e;
+            box-shadow: 0 6px 18px rgba(255, 180, 100, 0.3);
+            letter-spacing: 0.5px;
+        }
+
+        .wish-message span {
+            display: inline-block;
+            animation: sparkle 2.5s infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 1; text-shadow: 0 0 5px gold; }
+            50% { opacity: 0.9; text-shadow: 0 0 15px #ffb347, 0 0 25px #ff8c00; }
+        }
+
+        /* 蜡烛和蛋糕装饰 (纯CSS) */
+        .cake-container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 8px;
+            margin: 30px 0 10px;
+        }
+
+        .cake {
+            font-size: 4.2rem;
+            filter: drop-shadow(0 10px 8px rgba(160, 100, 60, 0.3));
+            animation: softShake 3s infinite;
+        }
+
+        @keyframes softShake {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(3deg); }
+            75% { transform: rotate(-3deg); }
+        }
+
+        .candle-flame {
+            display: inline-block;
+            animation: flicker 0.8s infinite alternate;
+            transform-origin: center;
+            font-size: 2.4rem;
+            margin-bottom: 8px;
+        }
+
+        @keyframes flicker {
+            0% { opacity: 0.9; transform: scale(1) translateY(0); text-shadow: 0 0 10px #ffb347; }
+            100% { opacity: 1; transform: scale(1.15) translateY(-4px); text-shadow: 0 0 25px #ff8c00, 0 0 40px #ffd966; }
+        }
+
+        /* 签名 / 日期 */
+        .signature {
+            margin-top: 28px;
+            font-size: 1.25rem;
+            color: #b1624b;
+            font-style: italic;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .signature .heart {
+            color: #e63946;
+            font-size: 1.8rem;
+            animation: heartbeat 1.4s infinite;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            20% { transform: scale(1.3); }
+            40% { transform: scale(1); }
+            60% { transform: scale(1.2); }
+            80% { transform: scale(1); }
+        }
+
+        /* 自动播放的生日歌 - 隐藏，但保留用于氛围（可选） */
+        audio {
+            display: none;
+        }
+
+        /* 响应式调整 */
+        @media (max-width: 480px) {
+            .birthday-card {
+                padding: 2rem 1rem;
+                border-radius: 40px 12px 40px 12px;
+            }
+            .wish-message {
+                padding: 1rem 0.8rem;
+                line-height: 1.5;
+            }
+            .cake {
+                font-size: 3.2rem;
+            }
+            .candle-flame {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* 飘浮的“Happy”小元素 额外气氛 */
+        .floating-hearts {
+            position: absolute;
+            bottom: 10px;
+            right: 20px;
+            font-size: 1.8rem;
+            opacity: 0.6;
+            z-index: 5;
+            animation: floatHeart 6s infinite;
+        }
+
+        @keyframes floatHeart {
+            0% { transform: translateY(0); opacity: 0.6; }
+            50% { transform: translateY(-20px); opacity: 0.3; }
+            100% { transform: translateY(0); opacity: 0.6; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 漂浮彩点（下落动画） -->
+    <div class="confetti">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <!-- 主贺卡内容 -->
+    <div class="birthday-card">
+        <h1 class="birthday-title">Happy Birthday</h1>
+
+        <div class="decor-line">
+            <div class="line"></div>
+            <div class="cake-emoji">🎂</div>
+            <div class="line"></div>
+        </div>
+
+        <!-- 蛋糕和蜡烛视觉 -->
+        <div class="cake-container">
+            <div class="cake">🍰</div>
+            <div class="candle-flame">🕯️✨</div>
+        </div>
+
+        <!-- 祝福语，带闪烁星星效果 -->
+        <div class="wish-message">
+            <span>🌟</span> 愿你的每一天都充满阳光与欢笑 <span>🌟</span><br>
+            愿所有美好都如约而至，<br>
+            健康、快乐、平安永远伴随你！<br>
+            <span>🎈 生日快乐 🎈</span>
+        </div>
+
+        <!-- 署名/日期 可以自定义 -->
+        <div class="signature">
+            <span class="heart">❤️</span>
+            <span>永远开心，永远被爱</span>
+            <span class="heart">❤️</span>
+        </div>
+
+        <!-- 小装饰：飘浮小心心 -->
+        <div class="floating-hearts">🌸 🌼 🌻</div>
+    </div>
+
+    <!-- 可选：自动播放的生日歌（为了氛围，但需浏览器允许自动播放） -->
+    <!-- 使用 base64 或外链? 此处使用无声? 但为了效果，不添加声音避免打扰。如果需要，可以用下面占位 -->
+    <!-- 若有需要，可以取消注释并替换音频源
+    <audio autoplay loop>
+        <source src="birthday-song.mp3" type="audio/mpeg">
+    </audio>
+    -->
+
+    <!-- 简单的控制台祝福（彩蛋） -->
+    <script>
+        (function() {
+            // 在控制台也送上祝福  (｡･ω･｡)ﾉ♡
+            console.log("%c🎉 生日快乐！ 🎉", "font-size: 20px; font-weight: bold; color: #d96c1a; background: #fff5e6; padding: 8px 16px; border-radius: 30px;");
+            console.log("%c愿你今天被幸福包围，永远快乐～", "font-size: 16px; color: #b1624b;");
+
+            // 让彩点每一片的持续时间和延迟有一点随机变化 (更自然)
+            const confettiSpans = document.querySelectorAll('.confetti span');
+            confettiSpans.forEach((span, index) => {
+                // 随机持续时间 8~18秒
+                const randomDuration = (Math.random() * 10 + 8).toFixed(1);
+                // 随机延迟 0~7秒
+                const randomDelay = (Math.random() * 7).toFixed(1);
+                span.style.animationDuration = `${randomDuration}s`;
+                span.style.animationDelay = `${randomDelay}s`;
+                // 也随机一下初始位置 (left保持，但可以随机一下大小)
+                // 稍微改变一下大小增加灵动感，但避免覆盖文字，保留原有风格
+                // 可选: 仅对部分修改
+            });
+
+            // 因为body设置了overflow:hidden，避免超出隐藏，但彩点下落在div内，没问题
+        })();
+    </script>
+</body>
+</html>
